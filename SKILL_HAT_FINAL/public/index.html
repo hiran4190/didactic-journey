@@ -1,0 +1,1679 @@
+
+<html lang="en">
+  <head>
+    <title>Skill-Hat Home page</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/tailwind/tailwind.min.css"/>
+    <link rel="icon" type="image/png" sizes="32x32" href="images/skillhat_fav.png"/>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js" defer="defer"></script> -->
+    
+  <!-- other css -->
+  <link rel="stylesheet" href="thaiwan.css">
+
+  <!-- Ubuntu font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- index override -->
+  <style>
+    body {
+      font-family: 'Ubuntu', sans-serif !important;
+    }
+  </style>
+
+  </head>
+  <body class="antialiased bg-body text-body font-body">
+    <div>
+      <div>
+        
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <style>
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 40%;
+        }
+
+        .content-overlay {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+    <style>
+  /* Site Preloader */
+#preloader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background-color: #02050A;
+    z-index: 999;
+}
+
+.loading {
+    left: 50%;
+    top: 50%;
+    font-size: 100px;
+    font-family: var(--rr-ff-heading);
+    font-weight: bold;
+    text-transform: uppercase;
+    position: absolute;
+    overflow: hidden;
+    transform: translate(-50%, -60%);
+}
+
+@media only screen and (max-width: 767px) {
+    .loading {
+        font-size: 50px;
+    }
+}
+
+.loading:before {
+    color: #333;
+    content: attr(data-loading-text);
+}
+
+.loading:after {
+    top: 0;
+    left: 0;
+    width: 0;
+    opacity: 1;
+    color: var(--rr-color-common-white);
+    overflow: hidden;
+    position: absolute;
+    content: attr(data-loading-text);
+    animation: loading 3s infinite;
+}
+
+@keyframes loading {
+    0% {
+        width: 0;
+    }
+    100% {
+        width: 100%;
+    }
+}
+    </style>
+</head>
+
+<body>
+<!-- Loader -->
+<div id="preloader">
+    <div class="loading" data-loading-text="skillhat."></div>
+</div>
+
+  <section class="relative min-h-screen bg-black" x-data="{ mobileNavOpen: false }">
+    <nav class="py-6 relative z-50" style="margin-right: -6%;">
+    <div class="container mx-auto px-4">
+      <div class="relative flex items-center justify-between">
+        <style>
+          .logo img {
+            width: 64%;
+            margin-left: -30%;
+            height: auto;
+          }
+          @media (max-width: 992px) {
+            .logo img { width: 70%; margin-left: -15%; }
+          }
+          @media (max-width: 768px) {
+            .logo img { width: 180px; margin-left: 0; display: block; } /* fixed px better on mobile */
+          }
+          @media (max-width: 480px) {
+            .logo img { width: 160px; margin-left: 0; }
+          }
+        </style>
+        <a class="inline-block logo" href="#">
+          <img src="images/Skillhat-logo-white.svg" alt="Skillhat Logo" />
+        </a>
+        <!-- Desktop Menu -->
+        <ul class="hidden md:flex absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 space-x-10">
+          <li><a class="text-white hover:text-[#058c8c] font-medium transition" href="#">Home</a></li>
+          <li><a class="text-white hover:text-[#058c8c] font-medium transition" href="about.html">About Us</a></li>
+          <li><a class="text-white hover:text-[#058c8c] font-medium transition" href="contact.html">Contact Us</a></li>
+          <li><a class="text-white hover:text-[#058c8c] font-medium transition" href="blog.html">Testimonials</a></li>
+        </ul>
+        <!-- Desktop CTA + Mobile Hamburger -->
+        <div class="flex items-center justify-end space-x-6">
+          <div class="hidden md:block">
+            <a class="inline-flex py-2.5 px-6 text-sm font-medium text-white border border-white hover:bg-white hover:text-teal-900 rounded-full transition"
+               href="contact.html">
+              <span class="mr-2">Get in touch</span> →
+            </a>
+          </div>
+          <!-- Hamburger -->
+          <button class="md:hidden text-white focus:outline-none" 
+                  x-on:click="mobileNavOpen = !mobileNavOpen"
+                  aria-label="Toggle mobile menu">
+            <svg x-show="!mobileNavOpen" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg x-show="mobileNavOpen" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+      <!-- ================= MOBILE MENU ================= -->
+      <div x-show="mobileNavOpen"
+           @click.away="mobileNavOpen = false"
+           x-transition:enter="transition ease-out duration-200"
+           x-transition:enter-start="opacity-0 -translate-y-4"
+           x-transition:enter-end="opacity-100 translate-y-0"
+           x-transition:leave="transition ease-in duration-150"
+           x-transition:leave-start="opacity-100 translate-y-0"
+           x-transition:leave-end="opacity-0 -translate-y-4"
+           class="md:hidden absolute top-full left-0 right-0 mt-2 mx-4 bg-[#058c8c]/95 backdrop-blur-lg rounded-xl shadow-2xl overflow-hidden z-40">
+        <ul class="flex flex-col py-6 px-8 space-y-6 text-white font-medium text-lg">
+          <li><a @click="mobileNavOpen = false" class="hover:text-white/80 transition" href="#">Home</a></li>
+          <li><a @click="mobileNavOpen = false" class="hover:text-white/80 transition" href="about.html">About Us</a></li>
+          <li><a @click="mobileNavOpen = false" class="hover:text-white/80 transition" href="contact.html">Contact Us</a></li>
+          <li><a @click="mobileNavOpen = false" class="hover:text-white/80 transition" href="blog.html">Testimonials</a></li>
+          <!-- Mobile CTA -->
+          <li class="pt-4">
+            <a @click="mobileNavOpen = false"
+               class="block text-center py-3 px-6 text-base font-medium text-white bg-white/20 hover:bg-white/30 rounded-full transition"
+               href="contact.html">
+              Get in touch →
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      </div>
+    </nav>
+  <!-- ================= HERO CONTENT ================= -->
+    <div class="container mx-auto px-4 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+      <!-- LEFT CONTENT -->
+      <div class="text-center lg:text-left">
+        <h1 class="font-heading text-5xl xl:text-7xl text-white mb-6">
+          Skill Hat
+        </h1>
+
+        <p class="text-lg text-white/80 mb-8 max-w-xl">
+          Innovative minds crafting powerful digital solutions with a focus on creativity,
+          performance, and real-world impact—helping brands grow and thrive in a fast-moving
+          digital landscape.
+        </p>
+
+        <a href="https://wa.me/917510508807?text=Hi%2C%20I%20want%20to%20enroll%20in%20your%20program.%20Please%20share%20the%20details%20and%20next%20steps."
+          class="inline-flex py-4 px-6 text-lg font-medium text-white bg-lime-500 hover:bg-white hover:text-teal-900 rounded-full transition"
+          style="background-color: #058c8c;"
+          target="_blank"  
+          rel="noopener noreferrer">  <!-- Security best practice -->
+          Enroll Now
+        </a>
+      </div>
+
+      <!-- RIGHT VIDEO -->
+      <div class="w-full max-w-full rounded-2xl overflow-hidden flex items-center justify-center bg-black/5">
+        <img 
+          src="images/Website-pic-200kb.jpg" 
+          alt=""
+          class="opacity-70 max-w-full h-auto object-contain">
+      </div>
+    </div>
+    </div>
+  </section>
+
+      </div>
+      <section class="py-12 lg:py-24">
+        <div class="container mx-auto px-4">
+          <div class="flex flex-wrap -mx-4">
+  <div class="w-full sm:w-1/2 md:w-1/4 px-4 mb-10 md:mb-0">
+    <div class="text-center">
+      <h5 class="text-2xl xs:text-3xl lg:text-4xl xl:text-5xl mb-4">98%</h5>
+      <span class="text-base lg:text-lg text-gray-700" style="color:#fff;">Success Rate</span>
+    </div>
+  </div>
+
+  <div class="w-full sm:w-1/2 md:w-1/4 px-4 mb-10 md:mb-0">
+    <div class="text-center">
+      <h5 class="text-2xl xs:text-3xl lg:text-4xl xl:text-5xl mb-4">250+</h5>
+      <span class="text-base lg:text-lg text-gray-700" style="color:#fff;">Projects Completed</span>
+    </div>
+  </div>
+
+  <div class="w-full sm:w-1/2 md:w-1/4 px-4 mb-10 sm:mb-0">
+    <div class="text-center">
+      <h5 class="text-2xl xs:text-3xl lg:text-4xl xl:text-5xl mb-4">100+</h5>
+      <span class="text-base lg:text-lg text-gray-700" style="color:#fff;">Students enrolled</span>
+    </div>
+  </div>
+
+  <div class="w-full sm:w-1/2 md:w-1/4 px-4">
+    <div class="text-center">
+      <h5 class="text-2xl xs:text-3xl lg:text-4xl xl:text-5xl mb-4">50+</h5>
+      <span class="text-base lg:text-lg text-gray-700" style="color:#fff;">Industry Experts</span>
+    </div>
+  </div>
+</div>
+
+        </div>
+      </section>
+      <section>
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Stories - Skill Hat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body style="font-family: 'Ubuntu', sans-serif; background: #000; color: #fff;  line-height: 1.5; margin: 0;">
+
+    <div style="max-width: 1400px; margin: 0 auto;">
+        <!-- Header -->
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1 style="font-size: 36px; font-weight: 700; letter-spacing: -1px; margin-bottom: 8px;">
+                <span style="color: #058c8c;">SUCCESS</span> STORIES
+            </h1>
+            <div style="width: 60px; height: 3px; background: #058c8c; margin: 15px auto;"></div>
+            <p style="font-size: 16px; color: #999; font-weight: 300;">from Skill Hat</p>
+        </div>
+
+        <!-- Fade Top -->
+        <div style="height: 80px; background: linear-gradient(to bottom, #000 0%, transparent 100%); margin-bottom: -80px; position: relative; z-index: 1;"></div>
+
+        <!-- Grid -->
+        <div style="column-count: 5; column-gap: 15px;">
+
+            <!-- Card 1 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 320px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/RDUApyVcmxA?rel=0" title="From BPO To Software Developer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #ffffff; line-height: 1.3;">Amal Krishna</h3>
+                    <p style="font-size: 12px; font-weight: 500; margin-bottom: 4px;">Software Developer</p>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; margin-bottom: 3px;">TCS - Trivandrum</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 400px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/hx13xzYFdVg?rel=0" title="Cracked Accenture, TCS, Infosys, Cognizant" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #ffffff; line-height: 1.3;">Kevin's Journey to Success</h3>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; line-height: 1.4;">Watch how Kevin transformed his career and landed his dream job at Infosys</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 280px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/5bjJaEJO5ts?rel=0" title="Becoming a Python Software Engineer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #ffffff; line-height: 1.3;">From Zero to Hero</h3>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; line-height: 1.4;">Salmanul shares his inspiring journey from beginner to backend developer</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 360px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/zDBxiZ8CbIU?rel=0" title="Got 6-figure UX Design Job with No Degree" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #ffffff; line-height: 1.3;">Neethu Priya</h3>
+                    <p style="font-size: 12px; font-weight: 500; margin-bottom: 4px;">UI/UX Developer</p>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; margin-bottom: 3px;">Cognizant - Chennai</p>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 300px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/VPe0QGjp5VU?rel=0" title="Success Story | Sai Srinivas | Full Stack Developer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #ffffff; line-height: 1.3;">Arjun's Success Story</h3>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; line-height: 1.4;">From student to professional - hear Arjun's amazing transformation story</p>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 380px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/1ksJ00XJJ1A?rel=0" title="From Civil Engineer to Full Stack Developer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #ffffff; line-height: 1.3;">Priya Sharma</h3>
+                    <p style="font-size: 12px; font-weight: 500; margin-bottom: 4px;">Full Stack Developer</p>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; margin-bottom: 3px;">HCL - Noida</p>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 340px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/qkajCEem4X0?rel=0" title="Zero Coding to DevOps Engineer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #ffffff; line-height: 1.3;">Backend Development Journey</h3>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; line-height: 1.4;">Rahul explains how he mastered backend development and got placed</p>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 370px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/TB4UpqiUUz4?rel=0" title="From Career Switch to Dream UI/UX Roles" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #ffffff; line-height: 1.3;">Sneha Reddy</h3>
+                    <p style="font-size: 12px; font-weight: 500; margin-bottom: 4px;">UI/UX Designer</p>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; margin-bottom: 3px;">Capgemini - Mumbai</p>
+                </div>
+            </div>
+
+            <!-- Card 9 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 420px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/qOwIO4GSSuw?rel=0" title="DevOps After 10 Year Career Gap" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #ffffff; line-height: 1.3;">DevOps Career Path</h3>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; line-height: 1.4;">Arun's journey to becoming a DevOps Engineer at Amazon</p>
+                </div>
+            </div>
+
+            <!-- Card 10 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 310px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/MWqKOlpLsxA?rel=0" title="Kickstarted his Career in Data Science" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #ffffff; line-height: 1.3;">Divya Nair</h3>
+                    <p style="font-size: 12px; font-weight: 500; margin-bottom: 4px;">Data Analyst</p>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; margin-bottom: 3px;">IBM - Bengaluru</p>
+                </div>
+            </div>
+
+            <!-- Card 11 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 350px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/B_M430d9fHw?rel=0" title="From College to Full Stack Developer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #ffffff; line-height: 1.3;">Web Developer Success</h3>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; line-height: 1.4;">John shares his experience of landing a job at Zoho Corporation</p>
+                </div>
+            </div>
+
+            <!-- Card 12 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 390px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/fhbNVb_LXDw?rel=0" title="Remote Software Developer Success" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #ffffff; line-height: 1.3;">Sarah Joseph</h3>
+                    <p style="font-size: 12px; font-weight: 500; margin-bottom: 4px;">Frontend Developer</p>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; margin-bottom: 3px;">Oracle - Bengaluru</p>
+                </div>
+            </div>
+
+            <!-- Card 13 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 330px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/E8Zkf2xVCng?rel=0" title="How I Became a Fullstack Developer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #ffffff; line-height: 1.3;">Full Stack Mastery</h3>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; line-height: 1.4;">Mike talks about mastering both frontend and backend technologies</p>
+                </div>
+            </div>
+
+            <!-- Card 14 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 300px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/iOKNVrWe_qE?rel=0" title="The UX/UI portfolio that landed me my FIRST JOB" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #ffffff; line-height: 1.3;">Emma Wilson</h3>
+                    <p style="font-size: 12px; font-weight: 500; margin-bottom: 4px;">UI Designer</p>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; margin-bottom: 3px;">Adobe - Noida</p>
+                </div>
+            </div>
+
+            <!-- Card 15 -->
+            <div style="position: relative; overflow: hidden; background: #1a1a1a; transition: transform 0.3s ease; break-inside: avoid; margin-bottom: 15px; border-radius: 10px; height: 360px;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/dDWbaJ47aHo?rel=0" title="How I Got HIRED as DevOps Engineer in 60 Days" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 50%, transparent 100%); padding: 18px 14px 14px;">
+                    <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #ffffff; line-height: 1.3;">Microsoft Placement Story</h3>
+                    <p style="font-size: 11px; font-weight: 400; color: #e0e0e0; line-height: 1.4;">David's incredible journey to landing a DevOps role at Microsoft</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Fade Bottom -->
+        <div style="height: 80px; background: linear-gradient(to top, #000 0%, transparent 100%); margin-top: -80px; position: relative; z-index: 1;"></div>
+    </div>
+
+      </section>
+     <style>
+          .bg-lime-500 {
+    --tw-bg-opacity: 1;
+    background-color: rgb(107 122 220);
+    border: #ddd 1px solid;
+    color: #1a1b1b;
+}
+     </style>
+
+  <style>
+    :root {
+      --gap: 1.25rem;
+      --speed: 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --closed: 5rem;
+      --open: 30rem;
+      --accent: #b0b0b0;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Inter, sans-serif;
+      background: #07090d;
+      color: #c5c7ce;
+      overflow-x: hidden;
+    }
+    section {
+      width: 100%;
+      overflow: hidden;
+    }
+    .head {
+      max-width: 1400px;
+      margin: auto;
+      padding: 70px 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+    }
+    .head h2 {
+      font: 400 1.5rem/1.2 Inter, sans-serif;
+      color: #fff;
+    }
+    @media (min-width: 1024px) {
+      .head h2 {
+        font-size: 2.25rem;
+      }
+    }
+    .controls {
+      display: flex;
+      flex-direction: row;
+      gap: 0.5rem;
+    }
+    .nav-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .nav-btn:hover {
+      background: var(--accent);
+    }
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+    .slider {
+      max-width: 1400px;
+      margin: auto;
+      overflow: hidden;
+    }
+    .track {
+      display: flex;
+      gap: var(--gap);
+      align-items: flex-start;
+      justify-content: center;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 40px;
+    }
+    .track::-webkit-scrollbar {
+      display: none;
+    }
+    .project-card {
+      position: relative;
+      flex: 0 0 var(--closed);
+      height: 26rem;
+      border-radius: 1rem;
+      overflow: hidden;
+      cursor: pointer;
+      transition: flex-basis var(--speed), transform var(--speed);
+      will-change: transform;
+    }
+    .project-card[active] {
+      flex-basis: var(--open);
+      transform: translateY(-6px);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.45);
+    }
+    .project-card__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75) saturate(75%);
+      transition: filter 0.4s, transform var(--speed);
+      will-change: transform, filter;
+    }
+    .project-card:hover .project-card__bg {
+      filter: brightness(0.9) saturate(100%);
+      transform: scale(1.06);
+    }
+    .project-card__content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0 1.5rem;
+      background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.85) 100%);
+      z-index: 2;
+    }
+    .project-card__title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.35rem;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      text-align: center;
+    }
+    .project-card__desc {
+      display: none;
+      color: #ddd;
+      font-size: 1rem;
+      line-height: 1.4;
+      max-width: 20rem;
+      text-align: center;
+    }
+    .project-card[active] .project-card__content {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      gap: 1.2rem;
+    }
+    .project-card[active] .project-card__title {
+      writing-mode: horizontal-tb;
+      transform: none;
+      font-size: 2.6rem;
+    }
+    .project-card[active] .project-card__desc {
+      display: block;
+    }
+    .dots {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      padding: 20px 0;
+    }
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 767px) {
+      :root {
+        --closed: 100%;
+        --open: 100%;
+        --gap: 0.8rem;
+      }
+      .head {
+        padding: 30px 15px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .slider {
+        padding: 0 15px;
+      }
+      .track {
+        flex-direction: column;
+        scroll-snap-type: y mandatory;
+        gap: 0.8rem;
+        padding-bottom: 20px;
+      }
+      .project-card {
+        height: auto;
+        min-height: 80px;
+        flex: 0 0 auto;
+        width: 100%;
+        scroll-snap-align: start;
+      }
+      .project-card[active] {
+        min-height: 340px;
+        transform: none;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+      .project-card__content {
+        padding: 1.5rem;
+        justify-content: center;
+        text-align: center;
+      }
+      .project-card__title {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 1.4rem;
+      }
+      .project-card[active] .project-card__title {
+        font-size: 2.2rem;
+        margin: 1rem 0;
+      }
+      .project-card[active] .project-card__desc {
+        font-size: 1rem;
+        max-width: 90%;
+      }
+      .dots {
+        display: none;
+      }
+      .controls {
+        width: 100%;
+        justify-content: space-between;
+        padding: 0 15px 20px;
+      }
+      .nav-btn {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1.4rem;
+      }
+    }
+    .head {
+  text-align: center;
+}
+
+.head h2 {
+  font-family: 'Ubuntu', sans-serif !important;
+  color: #f9f5f5 !important;
+  font-weight: 400;          
+  font-size: 2.5rem;        
+  margin: 0 auto;            
+  text-align: center;
+}
+  </style>
+  <section>
+    <div class="container mx-auto px-4">
+          <div class="max-w-6xl mx-auto mb-24 text-center">
+            <h1 class="font-heading text-4xl sm:text-6xl md:text-7xl tracking-sm mb-16" style="font-family: 'Ubuntu', sans-serif !important;font-size: 3.5rem;margin-top: 13%;">Build industry-ready skills with hands-on learning. Learn from real projects. Grow faster with Skill Hat.</h1>   
+          </div>
+      </div>
+  </section>
+  <section>
+    <div class="head">
+      <h2>Our services</h2>
+      <div class="controls">
+        <button id="prev" class="nav-btn" aria-label="Prev">‹</button>
+        <button id="next" class="nav-btn" aria-label="Next">›</button>
+      </div>
+    </div>
+
+    <div class="slider">
+      <div class="track" id="track">
+
+        <article class="project-card" active>
+          <img class="project-card__bg" src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80&w=1740" loading="lazy" alt="Digital Marketing">
+          <div class="project-card__content">
+            <h3 class="project-card__title">Digital Marketing</h3>
+            <p class="project-card__desc">SEO, social media ads, content strategy, email campaigns, analytics & growth hacking.</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img class="project-card__bg" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1772" loading="lazy" alt="Web Development">
+          <div class="project-card__content">
+            <h3 class="project-card__title">Web Development</h3>
+            <p class="project-card__desc">HTML, CSS, JavaScript, responsive design, Tailwind, Next.js, APIs, deployment & performance.</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img class="project-card__bg" src="https://miro.medium.com/v2/resize:fit:1200/1*7LdYicW_mXJTDtA0DYnGaw.png" loading="lazy" alt="App Development">
+          <div class="project-card__content">
+            <h3 class="project-card__title">App Development</h3>
+            <p class="project-card__desc">Flutter, React Native, Swift, Kotlin, mobile UI/UX, Firebase, app store publishing.</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img class="project-card__bg" src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=1740" loading="lazy" alt="React Development">
+          <div class="project-card__content">
+            <h3 class="project-card__title">React Development</h3>
+            <p class="project-card__desc">Components, hooks, state management, Redux, Next.js, TypeScript, performance optimization.</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img class="project-card__bg" src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&q=80&w=1740" loading="lazy" alt="Python Development">
+          <div class="project-card__content">
+            <h3 class="project-card__title">Python Development</h3>
+            <p class="project-card__desc">FastAPI, Django, Flask, data analysis, automation, scripting, machine learning basics.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <script>
+    (() => {
+      const track = document.getElementById("track");
+      const wrap = track.parentElement;
+      const cards = Array.from(track.children);
+      const prev = document.getElementById("prev");
+      const next = document.getElementById("next");
+      const dotsBox = document.getElementById("dots");
+      const isMobile = () => matchMedia("(max-width:767px)").matches;
+
+      cards.forEach((_, i) => {
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        dot.onclick = () => activate(i, true);
+        dotsBox.appendChild(dot);
+      });
+      const dots = Array.from(dotsBox.children);
+      let current = 0;
+
+      function center(i) {
+        const card = cards[i];
+        const axis = isMobile() ? "top" : "left";
+        const size = isMobile() ? "clientHeight" : "clientWidth";
+        const start = isMobile() ? card.offsetTop : card.offsetLeft;
+        wrap.scrollTo({
+          [axis]: start - (wrap[size] / 2 - card[size] / 2),
+          behavior: "smooth",
+        });
+      }
+
+      function toggleUI(i) {
+        cards.forEach((c, k) => c.toggleAttribute("active", k === i));
+        dots.forEach((d, k) => d.classList.toggle("active", k === i));
+        prev.disabled = i === 0;
+        next.disabled = i === cards.length - 1;
+      }
+
+      function activate(i, scroll) {
+        if (i === current) return;
+        current = i;
+        toggleUI(i);
+        if (scroll) center(i);
+      }
+
+      function go(step) {
+        activate(Math.min(Math.max(current + step, 0), cards.length - 1), true);
+      }
+
+      prev.onclick = () => go(-1);
+      next.onclick = () => go(1);
+
+      addEventListener("keydown", (e) => {
+        if (["ArrowRight", "ArrowDown"].includes(e.key)) go(1);
+        if (["ArrowLeft", "ArrowUp"].includes(e.key)) go(-1);
+      }, { passive: true });
+
+      cards.forEach((card, i) => {
+        card.addEventListener("mouseenter", () => matchMedia("(hover:hover)").matches && activate(i, true));
+        card.addEventListener("click", () => activate(i, true));
+      });
+
+      let sx = 0, sy = 0;
+      track.addEventListener("touchstart", (e) => {
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+
+      track.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (isMobile() ? Math.abs(dy) > 60 : Math.abs(dx) > 60)
+          go((isMobile() ? dy : dx) > 0 ? -1 : 1);
+      }, { passive: true });
+
+      if (window.matchMedia("(max-width:767px)").matches) dotsBox.hidden = true;
+
+      addEventListener("resize", () => center(current));
+
+      toggleUI(0);
+      center(0);
+    })();
+  </script>
+
+
+      <section class="p-4 bg-white" style="border-radius: 2%;">
+        <div class="pt-16 pb-24 px-5 xs:px-8 xl:px-12 rounded-3xl" style="background: linear-gradient(135deg, #e0f2fe 0%, #079e9e 50%, #058c8c 100%);">
+                
+          <div class="container mx-auto px-4">
+            <div class="border-t border-teal-900 border-opacity-25 pt-14">
+              <h1 class="font-heading text-4xl sm:text-6xl mb-24">Why Choose Us</h1>
+              <div class="flex flex-wrap -mx-4">
+                <div class="w-full sm:w-1/2 px-4 mb-16">
+                  <div>
+                    <svg width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0 8C0 3.58172 3.58172 0 8 0H40C44.4183 0 48 3.58172 48 8V40C48 44.4183 44.4183 48 40 48H8C3.58172 48 0 44.4183 0 40V8Z" fill="white"></path>
+                      <circle cx="16" cy="16" r="4" fill="#022C22"></circle>
+                      <circle cx="24" cy="32" r="4" fill="#022C22"></circle>
+                      <circle cx="32" cy="16" r="4" fill="#022C22"></circle>
+                    </svg>
+                    <div class="mt-6">
+                      <h5 class="text-2xl font-medium mb-3">Modern Web Development</h5>
+                      <p class="mb-6">We create fast, responsive, and scalable websites that work seamlessly across all devices. Our solutions are built using modern technologies to ensure performance, security, and long-term growth for your business.</p><a class="inline-block text-lg  font-medium hover:text-teal-700" href="#!">Read more</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="w-full sm:w-1/2 px-4 mb-16">
+                  <div>
+                    <svg width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0 8C0 3.58172 3.58172 0 8 0H40C44.4183 0 48 3.58172 48 8V40C48 44.4183 44.4183 48 40 48H8C3.58172 48 0 44.4183 0 40V8Z" fill="white"></path>
+                      <rect x="23" y="8" width="2" height="12" rx="1" fill="#022C22"></rect>
+                      <rect x="23" y="28" width="2" height="12" rx="1" fill="#022C22"></rect>
+                      <rect x="34.6066" y="11.9792" width="2" height="12" rx="1" transform="rotate(45 34.6066 11.9792)" fill="#022C22"></rect>
+                      <rect x="20.4645" y="26.1213" width="2" height="12" rx="1" transform="rotate(45 20.4645 26.1213)" fill="#022C22"></rect>
+                      <rect x="28" y="25" width="2" height="12" rx="1" transform="rotate(-90 28 25)" fill="#022C22"></rect>
+                      <rect x="8" y="25" width="2" height="12" rx="1" transform="rotate(-90 8 25)" fill="#022C22"></rect>
+                      <rect x="26.1213" y="27.5355" width="2" height="12" rx="1" transform="rotate(-45 26.1213 27.5355)" fill="#022C22"></rect>
+                      <rect x="11.9792" y="13.3934" width="2" height="12" rx="1" transform="rotate(-45 11.9792 13.3934)" fill="#022C22"></rect>
+                    </svg>
+                    <div class="mt-6">
+                      <h5 class="text-2xl font-medium mb-3">Result-Driven Digital Marketing</h5>
+                      <p class="mb-6">Our digital marketing strategies focus on real results. From increasing online visibility to driving meaningful engagement and conversions, we help your brand reach the right audience at the right time.</p><a class="inline-block text-lg  font-medium hover:text-teal-700" href="#!">Read more</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="w-full sm:w-1/2 px-4 mb-16 sm:mb-0">
+                  <div>
+                    <svg width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0 8C0 3.58172 3.58172 0 8 0H40C44.4183 0 48 3.58172 48 8V40C48 44.4183 44.4183 48 40 48H8C3.58172 48 0 44.4183 0 40V8Z" fill="white"></path>
+                      <path d="M25 24C25 24.5523 24.5523 25 24 25C23.4477 25 23 24.5523 23 24C23 23.4477 23.4477 23 24 23C24.5523 23 25 23.4477 25 24Z" fill="#022C22"></path>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M24 25C24.5523 25 25 24.5523 25 24C25 23.4477 24.5523 23 24 23C23.4477 23 23 23.4477 23 24C23 24.5523 23.4477 25 24 25Z" fill="#022C22"></path>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M40 23C40.5523 23 41 23.4477 41 24C41 33.3888 33.3888 41 24 41C23.4477 41 23 40.5523 23 40C23 39.4477 23.4477 39 24 39C32.2843 39 39 32.2843 39 24C39 23.4477 39.4477 23 40 23Z" fill="#022C22"></path>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M24 9C15.7157 9 9 15.7157 9 24C9 24.5523 8.55228 25 8 25C7.44772 25 7 24.5523 7 24C7 14.6112 14.6112 7 24 7C24.5523 7 25 7.44772 25 8C25 8.55228 24.5523 9 24 9Z" fill="#022C22"></path>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M36 23C36.5523 23 37 23.4477 37 24C37 31.1797 31.1797 37 24 37C23.4477 37 23 36.5523 23 36C23 35.4477 23.4477 35 24 35C30.0751 35 35 30.0751 35 24C35 23.4477 35.4477 23 36 23Z" fill="#022C22"></path>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M24 13C17.9249 13 13 17.9249 13 24C13 24.5523 12.5523 25 12 25C11.4477 25 11 24.5523 11 24C11 16.8203 16.8203 11 24 11C24.5523 11 25 11.4477 25 12C25 12.5523 24.5523 13 24 13Z" fill="#022C22"></path>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M32 23C32.5523 23 33 23.4477 33 24C33 28.9706 28.9706 33 24 33C23.4477 33 23 32.5523 23 32C23 31.4477 23.4477 31 24 31C27.866 31 31 27.866 31 24C31 23.4477 31.4477 23 32 23Z" fill="#022C22"></path>
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M24 17C20.134 17 17 20.134 17 24C17 24.5523 16.5523 25 16 25C15.4477 25 15 24.5523 15 24C15 19.0294 19.0294 15 24 15C24.5523 15 25 15.4477 25 16C25 16.5523 24.5523 17 24 17Z" fill="#022C22"></path>
+                    </svg>
+                    <div class="mt-6">
+                      <h5 class="text-2xl font-medium mb-3">Creative & User-Focused Design</h5>
+                      <p class="mb-6">We design clean, intuitive, and visually appealing interfaces that enhance user experience. Every design decision is made to strengthen your brand identity and improve customer interaction.</p><a class="inline-block text-lg  font-medium hover:text-teal-700" href="#!">Read more</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="w-full sm:w-1/2 px-4">
+                  <div>
+                    <svg width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0 8C0 3.58172 3.58172 0 8 0H40C44.4183 0 48 3.58172 48 8V40C48 44.4183 44.4183 48 40 48H8C3.58172 48 0 44.4183 0 40V8Z" fill="white"></path>
+                      <path d="M23.8425 12.3779C23.9008 12.238 24.0992 12.238 24.1575 12.3779L30.1538 26.7692C31.9835 31.1605 28.7572 36 24 36Lnan nanL24 36C19.2428 36 16.0165 31.1605 17.8462 26.7692L23.8425 12.3779Z" fill="#022C22"></path>
+                    </svg>
+                    <div class="mt-6">
+                      <h5 class="text-2xl font-medium mb-3">Reliable Support & Maintenance</h5>
+                      <p class="mb-6">Our work doesn’t stop at launch. We provide continuous support, regular updates, and performance improvements to ensure your digital presence stays reliable and up to date.</p><a class="inline-block text-lg  font-medium hover:text-teal-700" href="#!">Read more</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-12 lg:py-24 overflow-hidden">
+        <div class="container mx-auto px-4">
+          <div class="max-w-6xl mx-auto mb-24 text-center">
+            <h1 class="font-heading text-4xl sm:text-6xl md:text-7xl tracking-sm mb-16" style="font-family: 'Ubuntu', sans-serif !important;font-size: 3.5rem;">Empowering businesses with powerful digital marketing, web, and mobile solutions. </h1>
+            <a class="inline-flex py-4 px-6 items-center justify-center text-lg font-medium text-white hover:text-dark border border-teal-900 hover:border-lime-500  bg-lime-500  rounded-full transition duration-200" href="contact.html" style="background-color: #058c8c;color: #fff;">
+              Get in touch
+            </a>
+          </div>
+        </div>
+      </section>
+      <section>
+        <!-- SUCCESS STORIES SECTION - Image cards version with salaries -->
+<div style="max-width: 1400px; margin: 0 auto; padding: 40px 15px; background: #000; color: #fff; font-family: 'Ubuntu', sans-serif;">
+
+    <!-- Font - uncomment if not already loaded in your page -->
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet"> -->
+
+    <style>
+
+   
+        @media (max-width: 1200px) { .success-grid { column-count: 4 !important; } }
+        @media (max-width: 992px)  { .success-grid { column-count: 3 !important; } }
+        @media (max-width: 768px)  { .success-grid { column-count: 2 !important; } }
+        @media (max-width: 576px)  { .success-grid { column-count: 1 !important; } }
+
+        .success-grid {
+            column-count: 5;
+            column-gap: 18px;
+            orphans: 1;
+            widows: 1;
+        }
+    </style>
+
+    <!-- Header -->
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h1 style="font-size: 2.8rem; font-weight: 700; letter-spacing: -1px; margin: 0 0 12px 0;">
+            <span style="color: #058c8c;">SUCCESS</span> STORIES
+        </h1>
+        <div style="width: 80px; height: 4px; background: #058c8c; margin: 20px auto; border-radius: 2px;"></div>
+        <p style="font-size: 1.1rem; color: #aaa; font-weight: 300; margin: 0;">Real placements • Real packages • Skill Hat students</p>
+    </div>
+
+    <!-- Fade top -->
+    <div style="height: 70px; background: linear-gradient(to bottom, #000 0%, transparent 100%); margin-bottom: -70px; position: relative; z-index: 2;"></div>
+
+    <!-- Masonry grid -->
+    <div class="success-grid">
+
+        <!-- Card 1 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 340px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600" alt="Amal Krishna" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Amal Krishna</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">Software Developer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">TCS - Trivandrum</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹6.5 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 420px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=600" alt="Kevin Thomas" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Kevin Thomas</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">Full Stack Developer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">Infosys - Kochi</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹7.2 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 300px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="Salmanul Hamdan" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Salmanul Hamdan</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">Backend Developer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">Wipro - Bengaluru</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹8.0 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 380px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600" alt="Neethu Priya" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Neethu Priya</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">UI/UX Developer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">Cognizant - Chennai</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹6.8 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 320px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600" alt="Arjun Menon" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Arjun Menon</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">Software Engineer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">Accenture - Kochi</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹7.5 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 400px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600" alt="Priya Sharma" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Priya Sharma</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">Full Stack Developer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">HCL - Noida</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹9.0 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 360px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600" alt="Rahul Verma" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Rahul Verma</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">Backend Developer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">Tech Mahindra - Pune</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹7.8 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 390px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600" alt="Sneha Reddy" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Sneha Reddy</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">UI/UX Designer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">Capgemini - Mumbai</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹6.5 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 440px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600" alt="Arun Kumar" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Arun Kumar</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">DevOps Engineer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">Amazon - Hyderabad</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹12.5 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 330px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600" alt="Divya Nair" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Divya Nair</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">Data Analyst</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">IBM - Bengaluru</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹8.5 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 11 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 370px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600" alt="John Abraham" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">John Abraham</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">Web Developer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">Zoho - Chennai</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹7.0 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 12 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 410px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600" alt="Sarah Joseph" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Sarah Joseph</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">Frontend Developer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">Oracle - Bengaluru</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹9.2 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 13 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 350px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600" alt="Mike George" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Mike George</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">Full Stack Developer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">Mindtree - Pune</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹8.2 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 14 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 320px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600" alt="Emma Wilson" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">Emma Wilson</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">UI Designer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">Adobe - Noida</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹10.5 LPA</p>
+            </div>
+        </div>
+
+        <!-- Card 15 -->
+        <div style="break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #111; position: relative; height: 380px; cursor: pointer; transition: transform 0.25s ease;">
+            <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600" alt="David Mathew" style="width:100%; height:100%; object-fit:cover; display:block;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 16px; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 50%, transparent 100%);">
+                <h3 style="font-size: 15px; font-weight: 700; margin: 0 0 6px 0; color: #fff;">David Mathew</h3>
+                <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px 0; color: #ff3b3b;">DevOps Engineer</p>
+                <p style="font-size: 12px; color: #bbb; margin: 0 0 6px 0;">Microsoft - Hyderabad</p>
+                <p style="font-size: 15px; font-weight: 700; color: #4ade80; margin: 0;">₹14.0 LPA</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Fade bottom -->
+    <div style="height: 70px; background: linear-gradient(to top, #000 0%, transparent 100%); margin-top: -70px; position: relative; z-index: 2;"></div>
+
+  </div>
+      </section>
+
+      <section class="py-12 lg:py-24" style="background-color:#fff;color: #000;" >
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-20">
+      <h1 class="font-heading text-6xl mb-6">FAQ</h1>
+      <p class="text-gray-700">
+        Find answers to common questions about our digital services and workflow.
+      </p>
+    </div>
+
+    <div class="max-w-4xl mx-auto">
+
+      <!-- FAQ 1 -->
+      <button class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left shadow-md rounded-2xl"
+        x-data="{ accordion: false }"
+        x-on:click.prevent="accordion = !accordion">
+
+        <div>
+          <div class="pr-5">
+            <h5 class="text-lg font-medium">What services do you provide?</h5>
+          </div>
+          <div class="overflow-hidden h-0 pr-5 duration-500"
+            x-ref="container"
+            :style="accordion ? 'height: ' + $refs.container.scrollHeight + 'px' : ''">
+            <p class="text-gray-700 mt-4" >
+              We offer digital marketing, full stack web development, mobile app development,
+              and modern frontend and backend solutions tailored to business needs.
+            </p>
+          </div>
+        </div>
+
+        <span class="flex-shrink-0">
+          <div :class="{'hidden': accordion}">
+            <svg width="24" height="24" fill="none">
+              <path d="M12 5.7V18.3M5.7 12H18.3" stroke="#1D1F1E" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="hidden" :class="{'hidden': !accordion}">
+            <svg width="24" height="24" fill="none">
+              <path d="M5.7 12H18.3" stroke="#1D1F1E" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </span>
+      </button>
+
+      <!-- FAQ 2 -->
+      <button class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left shadow-md rounded-2xl"
+        x-data="{ accordion: false }"
+        x-on:click.prevent="accordion = !accordion">
+
+        <div>
+          <div class="pr-5">
+            <h5 class="text-lg font-medium">Do you build custom websites and applications?</h5>
+          </div>
+          <div class="overflow-hidden h-0 pr-5 duration-500"
+            x-ref="container"
+            :style="accordion ? 'height: ' + $refs.container.scrollHeight + 'px' : ''">
+            <p class="text-gray-700 mt-4" >
+              Yes. All our websites and applications are custom-built based on your business goals,
+              ensuring scalability, performance, and a great user experience.
+            </p>
+          </div>
+        </div>
+
+        <span class="flex-shrink-0">
+          <div :class="{'hidden': accordion}">
+            <svg width="24" height="24" fill="none">
+              <path d="M12 5.7V18.3M5.7 12H18.3" stroke="#1D1F1E" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="hidden" :class="{'hidden': !accordion}">
+            <svg width="24" height="24" fill="none">
+              <path d="M5.7 12H18.3" stroke="#1D1F1E" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </span>
+      </button>
+
+      <!-- FAQ 3 -->
+      <button class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left shadow-md rounded-2xl"
+        x-data="{ accordion: false }"
+        x-on:click.prevent="accordion = !accordion">
+
+        <div>
+          <div class="pr-5">
+            <h5 class="text-lg font-medium">Which technologies do you work with?</h5>
+          </div>
+          <div class="overflow-hidden h-0 pr-5 duration-500"
+            x-ref="container"
+            :style="accordion ? 'height: ' + $refs.container.scrollHeight + 'px' : ''">
+            <p class="text-gray-700 mt-4" >
+              We work with modern technologies including Flutter, Python Django, React,
+              HTML, CSS, and other industry-standard tools.
+            </p>
+          </div>
+        </div>
+
+        <span class="flex-shrink-0">
+          <div :class="{'hidden': accordion}">
+            <svg width="24" height="24" fill="none">
+              <path d="M12 5.7V18.3M5.7 12H18.3" stroke="#1D1F1E" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="hidden" :class="{'hidden': !accordion}">
+            <svg width="24" height="24" fill="none">
+              <path d="M5.7 12H18.3" stroke="#1D1F1E" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </span>
+      </button>
+
+      <!-- FAQ 4 -->
+      <button class="flex w-full py-6 px-8 mb-4 items-start justify-between text-left shadow-md rounded-2xl"
+        x-data="{ accordion: false }"
+        x-on:click.prevent="accordion = !accordion">
+
+        <div>
+          <div class="pr-5">
+            <h5 class="text-lg font-medium">How long does a project usually take?</h5>
+          </div>
+          <div class="overflow-hidden h-0 pr-5 duration-500"
+            x-ref="container"
+            :style="accordion ? 'height: ' + $refs.container.scrollHeight + 'px' : ''">
+            <p class="text-gray-700 mt-4" >
+              Project timelines depend on scope and complexity. Small projects may take a few weeks,
+              while larger applications follow a phased development approach.
+            </p>
+          </div>
+        </div>
+
+        <span class="flex-shrink-0">
+          <div :class="{'hidden': accordion}">
+            <svg width="24" height="24" fill="none">
+              <path d="M12 5.7V18.3M5.7 12H18.3" stroke="#1D1F1E" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="hidden" :class="{'hidden': !accordion}">
+            <svg width="24" height="24" fill="none">
+              <path d="M5.7 12H18.3" stroke="#1D1F1E" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </span>
+      </button>
+
+      <!-- FAQ 5 -->
+      <button class="flex w-full py-6 px-8 mb-24 items-start justify-between text-left shadow-md rounded-2xl"
+        x-data="{ accordion: false }"
+        x-on:click.prevent="accordion = !accordion">
+
+        <div>
+          <div class="pr-5">
+            <h5 class="text-lg font-medium">Do you provide ongoing support after project delivery?</h5>
+          </div>
+          <div class="overflow-hidden h-0 pr-5 duration-500"
+            x-ref="container"
+            :style="accordion ? 'height: ' + $refs.container.scrollHeight + 'px' : ''">
+            <p class="text-gray-700 mt-4" >
+              Yes. We offer maintenance, updates, and technical support to ensure your
+              digital products run smoothly and stay up to date.
+            </p>
+          </div>
+        </div>
+
+        <span class="flex-shrink-0">
+          <div :class="{'hidden': accordion}">
+            <svg width="24" height="24" fill="none">
+              <path d="M12 5.7V18.3M5.7 12H18.3" stroke="#1D1F1E" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="hidden" :class="{'hidden': !accordion}">
+            <svg width="24" height="24" fill="none">
+              <path d="M5.7 12H18.3" stroke="#1D1F1E" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </span>
+      </button>
+   <!-- Google Fonts - keep if you want Ubuntu -->
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+
+<div class="py-10 px-5 sm:px-10 bg-[#06b3b3] rounded-2xl">
+  <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
+    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-8 sm:gap-12 p-6 sm:p-10 md:p-12">
+
+      <!-- Profile Image -->
+      <div class="flex-shrink-0">
+        <img
+          src="https://i.pravatar.cc/200?img=15"
+          alt="Nibin Sha - Founder & CEO"
+          class="w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 rounded-full object-cover border-4 border-[#058c8c]/20 shadow-md"
+        />
+      </div>
+
+      <!-- Content -->
+      <div class="text-center sm:text-left font-['Ubuntu',system-ui,sans-serif]">
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          Want to connect directly with
+          <span class="text-[#058c8c]">Nibin Sha</span>?
+        </h1>
+
+        <h3 class="text-xl sm:text-2xl font-semibold text-gray-800 mb-1">
+          Nibin Sha
+        </h3>
+
+        <p class="text-base sm:text-lg font-medium text-gray-600 mb-6">
+          Founder & CEO
+        </p>
+
+        <p class="text-base sm:text-lg leading-relaxed text-gray-700 mb-4 max-w-prose mx-auto sm:mx-0">
+          Hi all, if you think there is something that I should know — whether it is a concern,
+          query, feedback or anything else — please write to me directly at
+          <a 
+            href="mailto:contact@example.com" 
+            class="text-[#058c8c] font-medium hover:underline transition"
+          >
+            contact@example.com
+          </a>
+        </p>
+
+        <p class="text-sm text-gray-500 italic">
+          I personally check this inbox and will reply as time permits.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+        </div>
+      </section>
+      <div>
+        <div>
+          <style>
+              .bg-teal-900 {
+                background-image: linear-gradient(
+                to right,
+                #058c8c,
+                #069494,
+                #079e9e
+              );
+            }
+            .bg-lime-500 {
+                --tw-bg-opacity: 1;
+                background-color: rgb(255 255 255);
+                border: #ddd 1px solid;
+                color: #1a1b1b;
+            }
+          </style>
+          <!-- <section>
+            <div class="p-4">
+              <div class="max-w-xl lg:max-w-5xl mx-auto xl:max-w-none px-5 md:px-12 xl:px-24 py-16 bg-teal-900 rounded-2xl">
+                <div class="container mx-auto px-4">
+                  <div class="flex flex-wrap items-center -mx-4">
+                    <div class="w-full lg:w-2/3 px-4 mb-8 lg:mb-0">
+                      <div class="max-w-md xl:max-w-none">
+                        <h1 class="font-heading text-4xl xs:text-5xl sm:text-6xl tracking-sm text-white mb-6">Learn Full Stack Development</h1>
+                        <p class="text-lg text-white opacity-80">From Our Expertised Tutors With Hand-on Experience In Real World Projects </p>
+                      </div>
+                    </div>
+                    <div class="w-full lg:w-1/3 px-4 lg:text-right"><a class="inline-flex py-4 px-6 items-center justify-center text-lg font-medium text-teal-900 border border-lime-500 hover:border-white bg-lime-500 hover:bg-white rounded-full transition duration-200" href="#!">Get Started</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section> -->
+        </div>
+      </div>
+
+
+      <section class="relative pt-12 lg:pt-24 pb-0  overflow-hidden" style="background-color:#030303;">
+        <!-- <img class="absolute bottom-0 left-0" src="fauna-assets/footer/waves-lines-left-bottom.png" alt=""/> -->
+       
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .floating-buttons {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .float-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 28px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: white;
+            text-decoration: none;
+        }
+
+        .whatsapp-button {
+            background-color: #25d366;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #128c7e;
+            transform: scale(1.1);
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.4);
+        }
+
+        .call-button {
+            background-color: #007bff;
+        }
+
+        .call-button:hover {
+            background-color: #0056b3;
+            transform: scale(1.1);
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.4);
+        }
+
+        /* Pulse animation for WhatsApp */
+        @keyframes pulse-whatsapp {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Pulse animation for Call */
+        @keyframes pulse-call {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(0, 123, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+            }
+        }
+
+        .whatsapp-button {
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        .call-button {
+            animation: pulse-call 2s infinite 0.5s;
+        }
+
+        .whatsapp-button:hover,
+        .call-button:hover {
+            animation: none;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .floating-buttons {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .float-button {
+                width: 55px;
+                height: 55px;
+                font-size: 26px;
+            }
+        }
+    </style>
+   
+
+  <section class="relative pt-12 lg:pt-24 pb-0 bg-orange-50 overflow-hidden" style="background-color: #fff;margin-top: -8%;">
+        <div class="container px-4 mx-auto relative">
+            <div class="flex flex-wrap mb-16 -mx-4">
+                <div class="w-full lg:w-2/12 xl:w-2/12 px-4 mb-16 lg:mb-0">
+  <a class="inline-block mb-4" href="#!">
+    <video 
+      src="images/IMG_5300.mp4" 
+      alt="video unavailable" 
+      autoplay 
+      muted 
+      loop 
+      playsinline
+      style="width:100%; height:auto; border-radius:8px;"
+    ></video>
+  </a>
+</div>
+      <div class="w-full md:w-7/12 lg:w-6/12 px-4 mb-16 lg:mb-0">
+  <div class="flex flex-wrap -mx-4">
+    <div class="w-full sm:w-1/2 px-4 mb-8 sm:mb-0">
+      <h3 class="mb-6 font-bold" style="color: #000;">Company</h3>
+      <ul>
+        <li class="mb-4"><a class="inline-block text-gray-600 hover:!text-[#058c8c] font-medium" href="index.html">Home</a></li>
+        <li class="mb-4"><a class="inline-block text-gray-600 hover:!text-[#058c8c] font-medium" href="about.html">About Us</a></li>
+        <li class="mb-4"><a class="inline-block text-gray-600 hover:!text-[#058c8c] font-medium" href="contact.html">Contact Us</a></li>
+        <li><a class="inline-block text-gray-600 hover:!text-[#058c8c] font-medium" href="blog.html">Testimonials</a></li>
+      </ul>
+    </div>
+  <div class="w-full sm:w-1/2 px-4">
+  <h3 class="mb-6 font-bold" style="color: #000;">Connect With Us</h3>
+  <ul>
+    <li class="mb-4">
+      <a class="inline-block text-gray-600 hover:!text-[#058c8c] font-medium" href="tel:+1234567890">Phone: +91 751 050 8807</a>
+    </li>
+    <li class="mb-4">
+      <a class="inline-block text-gray-600 hover:!text-[#058c8c] font-medium" href="mailto:techfifo@gmail.com">Email: techfifo@gmail.com</a>
+    </li>
+    <li class="mb-4">
+      <a class="inline-block text-gray-600 hover:!text-[#058c8c] font-medium" href="!#">Address: </a>
+    </li>
+  </ul>
+</div>
+  </div>
+</div>
+                <div class="w-full md:w-5/12 lg:w-4/12 px-4">
+  <div class="max-w-sm p-8 bg-teal-900 rounded-2xl mx-auto md:mr-0">
+    <h5 class="text-xl font-bold text-white mb-4">Level Up Your Skills with SkillHat!</h5>
+    <p class="text-sm text-white opacity-80 leading-normal mb-10">
+      Join thousands of learners mastering new tech, creative, and business skills every day. Let SkillHat be your launchpad to success!
+    </p>
+    <div class="flex flex-col">
+      <a 
+        class="h-12 inline-flex py-1 px-5 items-center justify-center font-medium text-teal-900 border border-lime-500 hover:border-white bg-lime-500 hover:bg-white rounded-full transition duration-200"
+        href="https://wa.me/917510508807" target="_blank">
+        Connect on WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Contact Buttons -->
+    <div class="floating-buttons">
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/917510508807" class="float-button whatsapp-button" target="_blank" title="Chat with us on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        
+        <!-- Call Button -->
+        <a href="tel:+917510508807" class="float-button call-button" title="Call us now">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+    </div>
+   <script>
+(function () {
+  const preloader = document.getElementById("preloader");
+  if (!preloader) return;
+
+  const loaderDuration = 2000; // Set your desired time in milliseconds (2000ms = 2 seconds)
+
+  // Hide preloader after the specified duration
+  setTimeout(function () {
+    preloader.style.transition = "opacity 0.6s ease";
+    preloader.style.opacity = "0";
+
+    // Remove from DOM after fade animation completes
+    setTimeout(function () {
+      preloader.style.display = "none";
+    }, 600);
+  }, loaderDuration);
+})();
+</script>
+  </body>
+</html>
